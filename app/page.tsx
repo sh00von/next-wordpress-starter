@@ -1,103 +1,309 @@
-import Image from "next/image";
-
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Header } from '@/components/header';
+import { Footer } from '@/components/footer';
+import { PenTool, FileText, Users, Tag, Hash, Image as ImageIcon, Zap, Palette, Code } from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="min-h-screen">
+      <Header currentPage="home" />
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      {/* Hero Section */}
+      <section className="relative fade-in">
+        {/* Grid Pattern Background - Full Width */}
+        <div className="absolute inset-0 w-full">
+          <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+                <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#e5e7eb" strokeWidth="0.5" strokeOpacity="0.1"/>
+              </pattern>
+              <linearGradient id="gridGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style={{stopColor: 'white', stopOpacity: 1}} />
+                <stop offset="100%" style={{stopColor: 'white', stopOpacity: 0.2}} />
+              </linearGradient>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#grid)" mask="url(#gridMask)" />
+            <mask id="gridMask">
+              <rect width="100%" height="100%" fill="url(#gridGradient)" />
+            </mask>
+          </svg>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+        
+        <div className="max-w-4xl mx-auto px-4 py-6 relative z-10">
+          <div className="max-w-3xl">
+          <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight text-foreground">
+            next-wordpress
+          </h1>
+          
+          <p className="text-lg text-muted-foreground mb-8 leading-relaxed max-w-3xl">
+            A modern Next.js starter template that seamlessly integrates with WordPress REST API. 
+            Perfect for building headless WordPress applications with TypeScript and shadcn/ui.
+          </p>
+          
+          <div className="flex flex-wrap gap-4 mb-8">
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 rounded-full border-2 border-blue-500 bg-transparent"></div>
+              <span className="text-sm text-muted-foreground">TypeScript Ready</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 rounded-full border-2 border-green-500 bg-transparent"></div>
+              <span className="text-sm text-muted-foreground">Responsive Design</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 rounded-full border-2 border-purple-500 bg-transparent"></div>
+              <span className="text-sm text-muted-foreground">Dark Mode</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 rounded-full border-2 border-orange-500 bg-transparent"></div>
+              <span className="text-sm text-muted-foreground">API Integration</span>
+            </div>
+          </div>
+          
+          <div className="flex items-center gap-3 mb-6">
+        <Image
+              src="/wordpress.svg"
+              alt="WordPress"
+              width={32}
+              height={32}
+              className="w-8 h-8"
+            />
+            <Image
+              src="/nextjs_icon_dark.svg"
+              alt="Next.js"
+              width={32}
+              height={32}
+              className="w-8 h-8"
+            />
+
+          </div>
+          </div>
+        </div>
+      </section>
+
+      
+      {/* Feature Cards Grid */}
+      <section className="max-w-4xl mx-auto px-4 py-6 slide-in-left">
+        <div className="mb-8">
+          <h2 className="text-3xl font-bold mb-4">Explore Content</h2>
+          <p className="text-muted-foreground">
+            Browse through all the content from your WordPress site with our intuitive interface.
+          </p>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <Link href="/posts">
+            <Card className="h-full hover:shadow-lg transition-all duration-300 cursor-pointer group relative overflow-hidden animate-in">
+              {/* Grid Pattern Background */}
+              <div className="absolute inset-0">
+                <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <pattern id="grid-posts" width="30" height="30" patternUnits="userSpaceOnUse">
+                      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#e5e7eb" strokeWidth="0.3" strokeOpacity="0.08"/>
+                    </pattern>
+                  </defs>
+                  <rect width="100%" height="100%" fill="url(#grid-posts)" />
+                </svg>
+              </div>
+              <CardHeader className="relative z-10">
+                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
+                  <PenTool className="w-6 h-6 text-primary" />
+                </div>
+                <CardTitle>Posts</CardTitle>
+                <CardDescription>
+                  Browse all posts from your WordPress site with pagination, search, and filtering.
+                </CardDescription>
+              </CardHeader>
+            </Card>
+          </Link>
+
+          <Link href="/authors">
+            <Card className="h-full hover:shadow-lg transition-all duration-300 cursor-pointer group relative overflow-hidden animate-in-delay">
+              {/* Grid Pattern Background */}
+              <div className="absolute inset-0">
+                <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <pattern id="grid-authors" width="30" height="30" patternUnits="userSpaceOnUse">
+                      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#e5e7eb" strokeWidth="0.3" strokeOpacity="0.08"/>
+                    </pattern>
+                  </defs>
+                  <rect width="100%" height="100%" fill="url(#grid-authors)" />
+                </svg>
+              </div>
+              <CardHeader className="relative z-10">
+                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
+                  <Users className="w-6 h-6 text-primary" />
+                </div>
+                <CardTitle>Authors</CardTitle>
+                <CardDescription>
+                  Discover all authors and their contributions to your WordPress site.
+                </CardDescription>
+              </CardHeader>
+            </Card>
+          </Link>
+
+          <Link href="/categories">
+            <Card className="h-full hover:shadow-lg transition-all duration-300 cursor-pointer group relative overflow-hidden">
+              {/* Grid Pattern Background */}
+              <div className="absolute inset-0">
+                <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <pattern id="grid-categories" width="30" height="30" patternUnits="userSpaceOnUse">
+                      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#e5e7eb" strokeWidth="0.3" strokeOpacity="0.08"/>
+                    </pattern>
+                  </defs>
+                  <rect width="100%" height="100%" fill="url(#grid-categories)" />
+                </svg>
+              </div>
+              <CardHeader className="relative z-10">
+                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
+                  <Hash className="w-6 h-6 text-primary" />
+                </div>
+                <CardTitle>Categories</CardTitle>
+                <CardDescription>
+                  Organize and browse content by categories with post counts and descriptions.
+                </CardDescription>
+              </CardHeader>
+            </Card>
+          </Link>
+
+          <Link href="/tags">
+            <Card className="h-full hover:shadow-lg transition-all duration-300 cursor-pointer group relative overflow-hidden">
+              {/* Grid Pattern Background */}
+              <div className="absolute inset-0">
+                <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <pattern id="grid-tags" width="30" height="30" patternUnits="userSpaceOnUse">
+                      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#e5e7eb" strokeWidth="0.3" strokeOpacity="0.08"/>
+                    </pattern>
+                  </defs>
+                  <rect width="100%" height="100%" fill="url(#grid-tags)" />
+                </svg>
+              </div>
+              <CardHeader className="relative z-10">
+                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
+                  <Tag className="w-6 h-6 text-primary" />
+                </div>
+                <CardTitle>Tags</CardTitle>
+                <CardDescription>
+                  Explore content by tags with usage statistics and easy navigation.
+                </CardDescription>
+              </CardHeader>
+            </Card>
+          </Link>
+
+          <Link href="/media">
+            <Card className="h-full hover:shadow-lg transition-all duration-300 cursor-pointer group relative overflow-hidden">
+              {/* Grid Pattern Background */}
+              <div className="absolute inset-0">
+                <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <pattern id="grid-media" width="30" height="30" patternUnits="userSpaceOnUse">
+                      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#e5e7eb" strokeWidth="0.3" strokeOpacity="0.08"/>
+                    </pattern>
+                  </defs>
+                  <rect width="100%" height="100%" fill="url(#grid-media)" />
+                </svg>
+              </div>
+              <CardHeader className="relative z-10">
+                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
+                  <ImageIcon className="w-6 h-6 text-primary" />
+                </div>
+                <CardTitle>Media</CardTitle>
+                <CardDescription>
+                  Browse images and media files with infinite loading and masonry layout.
+                </CardDescription>
+              </CardHeader>
+            </Card>
+          </Link>
+
+          <Link href="/pages">
+            <Card className="h-full hover:shadow-lg transition-all duration-300 cursor-pointer group relative overflow-hidden">
+              {/* Grid Pattern Background */}
+              <div className="absolute inset-0">
+                <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <pattern id="grid-pages" width="30" height="30" patternUnits="userSpaceOnUse">
+                      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#e5e7eb" strokeWidth="0.3" strokeOpacity="0.08"/>
+                    </pattern>
+                  </defs>
+                  <rect width="100%" height="100%" fill="url(#grid-pages)" />
+                </svg>
+              </div>
+              <CardHeader className="relative z-10">
+                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
+                  <FileText className="w-6 h-6 text-primary" />
+                </div>
+                <CardTitle>Pages</CardTitle>
+                <CardDescription>
+                  View all static pages from your WordPress site with hierarchical structure.
+                </CardDescription>
+              </CardHeader>
+            </Card>
+          </Link>
+        </div>
+      </section>
+      
+      {/* CTA Section */}
+      <section className="max-w-4xl mx-auto px-4 py-6 slide-in-right">
+        <Card className="relative overflow-hidden bg-card">
+          {/* Grid Pattern Background */}
+          <div className="absolute inset-0">
+            <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="grid-cta" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#e5e7eb" strokeWidth="0.3" strokeOpacity="0.08"/>
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" fill="url(#grid-cta)" />
+            </svg>
+          </div>
+          
+          <CardContent className="p-12 text-center">
+            <div className="relative z-10">
+              <div className="flex justify-center mb-6">
+                <div className="w-20 h-20 bg-primary rounded-3xl flex items-center justify-center shadow-lg">
+                  <Zap className="w-10 h-10 text-primary-foreground" />
+                </div>
+              </div>
+              
+              <h2 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
+                Ready to Get Started?
+              </h2>
+              
+              <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto leading-relaxed">
+                Start building your next WordPress application with our modern Next.js starter template. 
+                Get up and running in minutes with TypeScript, shadcn/ui, and all the tools you need.
+              </p>
+              
+              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <Link href="/docs">
+                  <Button size="lg" className="group px-8 py-3 text-lg">
+                    <Code className="mr-2 h-5 w-5" />
+                    View Documentation
+                  </Button>
+                </Link>
+                <Link href="/posts">
+                  <Button variant="outline" size="lg" className="group px-8 py-3 text-lg">
+                    <Palette className="mr-2 h-5 w-5" />
+                    Explore Posts
+                  </Button>
+                </Link>
+              </div>
+              
+              <div className="mt-8 flex flex-wrap justify-center gap-6 text-sm text-muted-foreground">
+                <span>Free to use</span>
+                <span>MIT License</span>
+                <span>Active community</span>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </section>
+
+      <Footer />
+
     </div>
   );
 }
