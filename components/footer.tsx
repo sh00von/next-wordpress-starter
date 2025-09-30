@@ -19,7 +19,7 @@ export function Footer() {
           {/* Right Side - Copyright */}
           <div className="flex items-center">
             <p className="text-xs text-muted-foreground">
-              © 2024. All rights reserved.
+              © {new Date().getFullYear()}. All rights reserved.
             </p>
           </div>
         </div>
