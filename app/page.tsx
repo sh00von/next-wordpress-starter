@@ -278,18 +278,18 @@ export default function Home() {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <Link href="/docs">
+                <a href="https://github.com/sh00von/next-wordpress-starter" target="_blank" rel="noopener noreferrer">
                   <Button size="lg" className="group px-8 py-3 text-lg">
                     <Code className="mr-2 h-5 w-5" />
-                    View Documentation
+                    View on GitHub
                   </Button>
-                </Link>
-                <Link href="/posts">
+                </a>
+                <a href="https://shovon.site" target="_blank" rel="noopener noreferrer">
                   <Button variant="outline" size="lg" className="group px-8 py-3 text-lg">
                     <Palette className="mr-2 h-5 w-5" />
-                    Explore Posts
+                    Visit Portfolio
                   </Button>
-                </Link>
+                </a>
               </div>
               
               <div className="mt-8 flex flex-wrap justify-center gap-6 text-sm text-muted-foreground">

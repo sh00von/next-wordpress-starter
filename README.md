@@ -23,11 +23,14 @@ Open [http://localhost:3000](http://localhost:3000)
 
 ## Configuration
 
-Update WordPress URL in `lib/wordpress.ts`:
+Create a `.env.local` file in the root directory:
 
-```typescript
-const WORDPRESS_API_URL = 'https://your-site.com/wp-json/wp/v2';
+```bash
+NEXT_PUBLIC_WORDPRESS_URL=https://your-site.com
+NEXT_PUBLIC_BASE_URL=http://localhost:3000
 ```
+
+The application will automatically use these environment variables for API calls.
 
 ## API Endpoints
 
@@ -49,6 +52,10 @@ const WORDPRESS_API_URL = 'https://your-site.com/wp-json/wp/v2';
 ## Deployment
 
 Deploy to Vercel, Netlify, or any Next.js-compatible platform.
+
+**Environment Variables:**
+- `NEXT_PUBLIC_WORDPRESS_URL` - Your WordPress site URL
+- `NEXT_PUBLIC_BASE_URL` - Your app's base URL (for production)
 
 ## License
 
