@@ -117,7 +117,7 @@ export function Header({ showNavigation = true, currentPage }: HeaderProps) {
             <nav className="flex flex-col gap-3">
               <button 
                 onClick={handlePostsClick}
-                className={`text-sm hover:text-muted-foreground transition-colors py-2 hover:bg-muted/50 rounded-md px-2 -mx-2 ${
+                className={`text-sm hover:text-muted-foreground transition-colors py-2 hover:bg-muted/50 rounded-md px-2 -mx-2 text-left ${
                   currentPage === 'posts' ? 'text-primary bg-muted/50' : ''
                 }`}
               >
