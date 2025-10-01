@@ -78,6 +78,12 @@ export default function Home() {
             />
 
           </div>
+          
+          <div className="mb-6">
+            <a href="https://www.producthunt.com/products/headless-wordpress-nextjs-starter?embed=true&utm_source=badge-featured&utm_medium=badge&utm_source=badge-headless&#0045;wordpress&#0045;nextjs&#0045;starter" target="_blank">
+              <img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1021615&theme=light&t=1759311027310" alt="Headless&#0032;Wordpress&#0032;NextJS&#0032;Starter - WordPress&#0032;content&#0044;&#0032;Next&#0046;js&#0032;speed | Product Hunt" style={{width: '200px', height: '43px'}} width="200" height="43" />
+            </a>
+          </div>
           </div>
         </div>
       </section>
