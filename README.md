@@ -1,61 +1,42 @@
-# Next.js WordPress Integration
+# Next.js x WordPress Starter
 
-A modern Next.js 15 application with WordPress REST API integration, built with TypeScript and shadcn/ui.
+A modern headless WordPress starter built with **Next.js 15**, **TypeScript**, **shadcn/ui**, and **Tailwind CSS**. Plug in any WordPress site and get a fully functional frontend in minutes.
 
 ## Features
 
-- ⚡ **Next.js 15** with App Router & Turbopack
-- 🎨 **shadcn/ui** components
-- 📱 **Responsive design**
-- 🔗 **WordPress REST API** integration
-- 🎯 **TypeScript** for type safety
-- 🌙 **Dark mode** support
-- 📄 **Dynamic routing** for posts/pages
+- Headless WordPress via REST API
+- Next.js 15 App Router with dynamic routing
+- Dark mode out of the box
+- shadcn/ui component library
+- Fully responsive and accessible
+- TypeScript throughout
 
-## Quick Start
+## Stack
+
+![Next.js](https://img.shields.io/badge/Next.js-000?style=flat&logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
+![WordPress](https://img.shields.io/badge/WordPress-21759B?style=flat&logo=wordpress&logoColor=white)
+
+## Getting Started
 
 ```bash
+git clone https://github.com/sh00von/next-wordpress-starter
+cd next-wordpress-starter
 npm install
+```
+
+Create a `.env.local` file:
+
+```env
+NEXT_PUBLIC_WORDPRESS_API_URL=https://your-wordpress-site.com
+```
+
+```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000)
-
-## Configuration
-
-Create a `.env.local` file in the root directory:
-
-```bash
-NEXT_PUBLIC_WORDPRESS_URL=https://your-site.com
-NEXT_PUBLIC_BASE_URL=http://localhost:3000
-```
-
-The application will automatically use these environment variables for API calls.
-
-## API Endpoints
-
-- `/api/posts` - Blog posts with pagination & filtering
-- `/api/posts/[slug]` - Individual post details
-- `/api/categories` - Post categories
-- `/api/tags` - Post tags
-- `/api/authors` - Post authors
-- `/api/media` - Media library
-- `/api/pages` - WordPress pages
-
-## Tech Stack
-
-- **Framework**: Next.js 15
-- **UI**: shadcn/ui + Tailwind CSS
-- **Language**: TypeScript
-- **API**: WordPress REST API
-
-## Deployment
-
-Deploy to Vercel, Netlify, or any Next.js-compatible platform.
-
-**Environment Variables:**
-- `NEXT_PUBLIC_WORDPRESS_URL` - Your WordPress site URL
-- `NEXT_PUBLIC_BASE_URL` - Your app's base URL (for production)
+Open [http://localhost:3000](http://localhost:3000).
 
 ## License
 
